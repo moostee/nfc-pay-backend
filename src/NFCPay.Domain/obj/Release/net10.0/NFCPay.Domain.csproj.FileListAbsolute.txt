@@ -1,0 +1,11 @@
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/bin/Release/net10.0/NFCPay.Domain.deps.json
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/bin/Release/net10.0/NFCPay.Domain.dll
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/bin/Release/net10.0/NFCPay.Domain.pdb
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.AssemblyInfoInputs.cache
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.AssemblyInfo.cs
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.csproj.CoreCompileInputs.cache
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.dll
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/refint/NFCPay.Domain.dll
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/NFCPay.Domain.pdb
+/Users/mac/Documents/projects/NFCPay/src/NFCPay.Domain/obj/Release/net10.0/ref/NFCPay.Domain.dll

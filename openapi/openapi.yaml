@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: NFCPay API (MVP)
+  version: 0.1.0
+servers:
+  - url: https://api.example.com
+    description: Production (placeholder)
+  - url: http://localhost:5100
+    description: Local dev
+components:
+  securitySchemes:
+    StubAuth:
+      type: apiKey
+      in: header
+      name: X-User-Id
+  headers:
+    CorrelationId:
+      schema: { type: string }
+      description: Optional correlation ID; echoed back.
+    IdempotencyKey:
+      schema: { type: string }
+      required: true
+      description: Required for idempotent POST /v1/payment-attempts
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            detail: { type: string, nullable: true }
+    CreatePaymentIntentRequest:
+      type: object
+      required: [merchantId, amount, currency, expiresInSeconds]
+      properties:
+        merchantId: { type: string, format: uuid }
+        amount: { type: number, format: decimal }
+        currency: { type: string, example: "USD" }
+        expiresInSeconds: { type: integer, example: 180 }
+    CreatePaymentIntentResponse:
+      type: object
+      required: [paymentIntentId, intentToken, expiresAt]
+      properties:
+        paymentIntentId: { type: string, format: uuid }
+        intentToken: { type: string }
+        expiresAt: { type: string, format: date-time }
+    ResolvePaymentIntentRequest:
+      type: object
+      required: [intentToken]
+      properties:
+        intentToken: { type: string }
+        deviceId: { type: string, format: uuid, nullable: true }
+    ResolvePaymentIntentResponse:
+      type: object
+      required: [paymentIntentId, merchantId, amount, currency, status, expiresAt]
+      properties:
+        paymentIntentId: { type: string, format: uuid }
+        merchantId: { type: string, format: uuid }
+        amount: { type: number, format: decimal }
+        currency: { type: string }
+        status: { type: string }
+        expiresAt: { type: string, format: date-time }
+    ExecutePaymentAttemptRequest:
+      type: object
+      required: [intentToken, deviceId, devicePlatform, appVersion]
+      properties:
+        intentToken: { type: string }
+        deviceId: { type: string, format: uuid }
+        devicePlatform: { type: string, example: "ios" }
+        appVersion: { type: string, example: "1.0.0" }
+    ExecutePaymentAttemptResponse:
+      type: object
+      required: [paymentAttemptId, paymentIntentId, status]
+      properties:
+        paymentAttemptId: { type: string, format: uuid }
+        paymentIntentId: { type: string, format: uuid }
+        status: { type: string }
+        completedAt: { type: string, format: date-time, nullable: true }
+        debitLedgerEntryId: { type: string, format: uuid, nullable: true }
+        creditLedgerEntryId: { type: string, format: uuid, nullable: true }
+security:
+  - StubAuth: []
+paths:
+  /v1/payment-intents:
+    post:
+      summary: Create fare payment intent (driver)
+      parameters:
+        - $ref: '#/components/headers/CorrelationId'
+        - name: X-Role
+          in: header
+          required: true
+          schema: { type: string, example: "driver" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePaymentIntentRequest' }
+      responses:
+        '200':
+          description: Created intent token
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CreatePaymentIntentResponse' }
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+  /v1/payment-intents/resolve:
+    post:
+      summary: Resolve token to intent details (passenger)
+      parameters:
+        - $ref: '#/components/headers/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ResolvePaymentIntentRequest' }
+      responses:
+        '200':
+          description: Intent details
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResolvePaymentIntentResponse' }
+        '400':
+          description: Invalid/expired token
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '429':
+          description: Rate limited
+  /v1/payment-attempts:
+    post:
+      summary: Confirm and pay (idempotent)
+      parameters:
+        - $ref: '#/components/headers/CorrelationId'
+        - $ref: '#/components/headers/IdempotencyKey'
+        - name: X-Role
+          in: header
+          required: true
+          schema: { type: string, example: "passenger" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExecutePaymentAttemptRequest' }
+      responses:
+        '200':
+          description: Payment attempt result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExecutePaymentAttemptResponse' }
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '429':
+          description: Rate limited
+

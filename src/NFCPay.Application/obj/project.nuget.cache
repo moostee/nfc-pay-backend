@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "O16bBq34Vcw=",
+  "success": true,
+  "projectFilePath": "/Users/mac/Documents/projects/NFCPay/src/NFCPay.Application/NFCPay.Application.csproj",
+  "expectedPackageFiles": [
+    "/Users/mac/.nuget/packages/microsoft.extensions.configuration.abstractions/10.0.5/microsoft.extensions.configuration.abstractions.10.0.5.nupkg.sha512",
+    "/Users/mac/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/10.0.5/microsoft.extensions.dependencyinjection.abstractions.10.0.5.nupkg.sha512",
+    "/Users/mac/.nuget/packages/microsoft.extensions.primitives/10.0.5/microsoft.extensions.primitives.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

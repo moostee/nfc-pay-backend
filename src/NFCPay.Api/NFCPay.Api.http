@@ -1,0 +1,6 @@
+@NFCPay.Api_HostAddress = http://localhost:5115
+
+GET {{NFCPay.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
